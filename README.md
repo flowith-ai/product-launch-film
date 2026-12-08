@@ -31,15 +31,19 @@ or make your own version on a canvas there. Full films: [English](https://github
 ## How it is built
 
 ```
-examples/tonnari/blender/hall.py ──► Blender Cycles ──┬─► 3D plates: JPEG frames, 30 fps ────────────┐
-                                                      └─► camera + glass-panel pose per frame (JSON) ─┤
-examples/tonnari/ui/  (the app, rebuilt in HTML) ──► headless Chrome ──► UI frame sequences ──────────┤
-                                                                                                      ▼
-                     kit/film.html: three.js puts the glass panels back into the plate's space with the
-                     same camera; the type is DOM; inputs.<lang>.json says what the film says
-                                                                                                      │ headless Chrome,
-                                                                                                      │ frame by frame, 60 fps
-examples/tonnari/audio/cues.json ──► tools/mix2.mjs (music + 22 effects, −14 LUFS) ──► ffmpeg ◄──────┘ ──► film.mp4
+ Blender   examples/tonnari/blender/hall.py
+    │      ──► 3D plates: JPEG frames, 30 fps
+    │      ──► camera and glass-panel pose for every frame (JSON)
+    ▼
+ Chrome    examples/tonnari/ui/  (the app, rebuilt in HTML)
+    │      ──► UI frame sequences for the glass panels
+    ▼
+ Chrome    kit/film.html + inputs.<lang>.json
+    │      three.js puts the panels back into each plate with the same camera; the type is DOM
+    │      ──► rendered frame by frame, 60 fps
+    ▼
+ ffmpeg    + tools/mix2.mjs: music and 22 effects from audio/cues.json, −14 LUFS
+           ──► film.mp4
 ```
 
 - **The world (`examples/tonnari/blender/`).** `hall.py` builds the whole sample world from nothing: the hall, the

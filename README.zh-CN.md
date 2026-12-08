@@ -27,15 +27,19 @@
 ## 怎么做的
 
 ```
-examples/tonnari/blender/hall.py ──► Blender Cycles ──┬─► 3D 底片：JPEG 帧，30 fps ──────────────┐
-                                                      └─► 每帧的相机和玻璃屏位置（JSON）────────┤
-examples/tonnari/ui/（用 HTML 重建的 App）──► headless Chrome ──► 界面序列帧 ──────────────────┤
-                                                                                                ▼
-                     kit/film.html：three.js 用同一台相机把玻璃屏放回底片的空间里；
-                     字是 DOM；inputs.<语言>.json 写着片子里的全部内容
-                                                                                                │ headless Chrome
-                                                                                                │ 逐帧渲染，60 fps
-examples/tonnari/audio/cues.json ──► tools/mix2.mjs（配乐 + 22 处音效，−14 LUFS）──► ffmpeg ◄──┘ ──► film.mp4
+ Blender   examples/tonnari/blender/hall.py
+    │      ──► 3D 底片：JPEG 帧，30 fps
+    │      ──► 每一帧的相机和玻璃屏位置（JSON）
+    ▼
+ Chrome    examples/tonnari/ui/（用 HTML 重建的 App）
+    │      ──► 玻璃屏用的界面序列帧
+    ▼
+ Chrome    kit/film.html + inputs.<语言>.json
+    │      three.js 用同一台相机把玻璃屏放回每张底片的空间里；字是 DOM
+    │      ──► 逐帧渲染，60 fps
+    ▼
+ ffmpeg    + tools/mix2.mjs：按 audio/cues.json 摆配乐和 22 处音效，−14 LUFS
+           ──► film.mp4
 ```
 
 - **世界（`examples/tonnari/blender/`）**：`hall.py` 从零搭出整个示例世界：大厅、24 米的黑胶、实木唱片箱和封套、
