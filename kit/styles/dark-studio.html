@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Style: dark material</title>
+<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/examples/jsm/"}}</script>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="gl" width="1920" height="1080"></canvas>
+<script type="module">
+// Style "dark material" (three.js): a black studio; a narrow light sweeps across a thick glass device and its brushed
+// metal frame; the product's screen lights up last. Same page contract as film.html. Query: ?screen=<UI frame image>
+import * as THREE from "three";
+import { RectAreaLightUniformsLib } from "three/addons/lights/RectAreaLightUniformsLib.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+import { Reflector } from "three/addons/objects/Reflector.js";
+const q = new URLSearchParams(location.search), W = 1920, H = 1080;
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(W, H, false); r.toneMapping = THREE.AgXToneMapping; r.toneMappingExposure = 1.15;
+RectAreaLightUniformsLib.init();
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0x000000);
+// environment: almost black room with one soft overhead and a thin cool strip (reflections on glass and metal)
+const envS = new THREE.Scene(); envS.background = new THREE.Color(0x010102);
+const strip = (w, h, c, k, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: 2 })); m.position.copy(p); m.lookAt(0, 0, 0); envS.add(m); };
+strip(6, 0.4, 0xffffff, 3.0, new THREE.Vector3(0, 6, 2)); strip(0.3, 6, 0xdfe6ee, 2.0, new THREE.Vector3(-6, 1, -2)); strip(0.3, 6, 0xf4efe8, 1.6, new THREE.Vector3(6, 1, -1));
+// the moving softbox lives in the environment too, so its reflection travels across the glass and the frame
+const sweepEnv = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 9), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffffff).multiplyScalar(5), side: 2 })); envS.add(sweepEnv);
+const pm = new THREE.PMREMGenerator(r); let envRT = null; const SIG = 0.004; sc.environmentIntensity = 0.75;
+function rebuildEnv(u) {
+  const ph = (196 - 92 * u) * Math.PI / 180; sweepEnv.position.set(8 * Math.cos(ph), 1.4, 8 * Math.sin(ph)); sweepEnv.lookAt(0, 1, 0); sweepEnv.rotateZ(0.32);
+  if (envRT) envRT.dispose(); envRT = pm.fromScene(envS, SIG); sc.environment = envRT.texture;
+}
+const cam = new THREE.PerspectiveCamera(22, W / H, 0.05, 100);
+// device: thick glass slab inside a brushed titanium frame, standing on a black mirror floor
+function rr(w, h, rad) { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + rad, y); s.lineTo(x + w - rad, y); s.quadraticCurveTo(x + w, y, x + w, y + rad); s.lineTo(x + w, y + h - rad); s.quadraticCurveTo(x + w, y + h, x + w - rad, y + h); s.lineTo(x + rad, y + h); s.quadraticCurveTo(x, y + h, x, y + h - rad); s.lineTo(x, y + rad); s.quadraticCurveTo(x, y, x + rad, y); return s; }
+const DW = 0.78, DH = 1.69, RAD = 0.11;
+const dev = new THREE.Group(); sc.add(dev);
+const frameShape = rr(DW + 0.05, DH + 0.05, RAD + 0.025); frameShape.holes.push(new THREE.Path(rr(DW - 0.012, DH - 0.012, RAD - 0.004).getPoints(64).reverse()));
+const frameGeo = new THREE.ExtrudeGeometry(frameShape, { depth: 0.07, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 8, curveSegments: 160 }); frameGeo.translate(0, 0, -0.035);
+const titanium = new THREE.MeshPhysicalMaterial({ color: 0x8b8c90, metalness: 1, roughness: 0.26 });
+dev.add(new THREE.Mesh(frameGeo, titanium));
+const glassGeo = new THREE.ExtrudeGeometry(rr(DW, DH, RAD), { depth: 0.04, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 8, curveSegments: 160 }); glassGeo.translate(0, 0, 0.0);
+const glass = new THREE.Mesh(glassGeo, new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 1, roughness: 0.0, thickness: 0.05, ior: 1.52, clearcoat: 1, clearcoatRoughness: 0.0, attenuationColor: new THREE.Color(0xe8ecf0), attenuationDistance: 0.6 }));
+dev.add(glass);
+const screenTex = new THREE.TextureLoader().load(q.get("screen") || "../media/ui-en/S03-radio/0060.jpg"); screenTex.colorSpace = THREE.SRGBColorSpace; screenTex.anisotropy = 8;
+const scrMat = new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false, color: 0x000000 });
+const scr = new THREE.Mesh(new THREE.PlaneGeometry(DW - 0.02, DH - 0.02), scrMat); scr.position.z = 0.002; dev.add(scr);
+const back = new THREE.Mesh(new THREE.PlaneGeometry(DW, DH), new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.4 })); back.position.z = -0.03; dev.add(back);
+dev.position.set(0, DH / 2 + 0.02, 0); dev.rotation.y = -0.62;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.09, metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.04, specularIntensity: 1 }));
+floor.rotation.x = -Math.PI / 2; sc.add(floor);
+const mirror = new Reflector(new THREE.PlaneGeometry(40, 40), { textureWidth: 1920, textureHeight: 1080, color: 0x2a2a30 });
+mirror.rotation.x = -Math.PI / 2; mirror.position.y = 0.001; sc.add(mirror);
+// the sweep: a tall narrow area light travelling left to right behind the device, and a faint warm kicker
+const sweep = new THREE.Object3D();
+const kick = new THREE.RectAreaLight(0xf4efe8, 4, 1.2, 0.3); kick.position.set(1.6, 0.25, 1.2); kick.lookAt(0, 0.8, 0); sc.add(kick);
+const rim = new THREE.RectAreaLight(0xdfe6ee, 6, 3, 0.08); rim.position.set(-0.6, 2.4, -1.4); rim.lookAt(0, 0.8, 0); sc.add(rim);
+const comp = new EffectComposer(r); comp.addPass(new RenderPass(sc, cam));
+comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.45, 0.6, 0.78)); comp.addPass(new OutputPass());
+const grain = new ShaderPass({ uniforms: { tDiffuse: { value: null }, seed: { value: 0 } }, vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }",
+  fragmentShader: "uniform sampler2D tDiffuse; uniform float seed; varying vec2 vUv; float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + seed) * 43758.5453); } void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb; vec2 d = vUv - .5; c *= 1. - .35 * smoothstep(.1, .55, dot(d,d) * 1.6); c += (h(vUv * vec2(1920.,1080.)) - .5) * .035; gl_FragColor = vec4(c, 1.); }" });
+comp.addPass(grain);
+const ease = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+window.__duration = 5;
+window.__seek = (t) => {
+  const u = ease(t / 4.2);
+  sweep.position.set(-2.4 + 4.8 * u, 1.2, -0.9 + 0.5 * Math.sin(u * Math.PI)); sweep.lookAt(0, 0.85, 0.3);
+  const on = ease((t - 1.4) / 0.8); scrMat.color.setScalar(on * 1.05);   // the screen wakes while the sweep is still crossing the glass
+  cam.position.set(-1.1 + 0.4 * u, 0.55 + 0.08 * u, 5.4 - 0.4 * u); cam.lookAt(0.12, 0.92, 0); cam.updateProjectionMatrix();
+  rebuildEnv(u);
+  grain.uniforms.seed.value = Math.round(t * 60) % 997; comp.render();
+};
+window.__ready = new Promise((res) => { const chk = () => (screenTex.image ? res() : setTimeout(chk, 50)); chk(); }).then(() => window.__seek(0));
+</script></body></html>

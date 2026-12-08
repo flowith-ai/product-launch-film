@@ -1,0 +1,456 @@
+{
+ "lang": "en",
+ "note": "English copy for the Tonnari UI (fictional example product). Same keys as content.json. Songs keep their original titles (the library is multilingual), so the English screens feature tracks whose titles are English. Lyrics are original.",
+ "product": {
+  "name": "Tonnari",
+  "url": "tonnari.example",
+  "sample": "Sample product"
+ },
+ "clock": "23:41",
+ "tabs": [
+  {
+   "id": "radio",
+   "label": "Moment",
+   "icon": "radio"
+  },
+  {
+   "id": "library",
+   "label": "Library",
+   "icon": "library"
+  },
+  {
+   "id": "room",
+   "label": "Together",
+   "icon": "users"
+  },
+  {
+   "id": "me",
+   "label": "You",
+   "icon": "user"
+  }
+ ],
+ "badges": {
+  "lossless": "Lossless",
+  "hires": "24/192",
+  "losslessFull": "Lossless 24-bit / 192 kHz",
+  "spatial": "Spatial Audio",
+  "format": "24-bit / 192 kHz"
+ },
+ "radio": {
+  "title": "Moment Radio",
+  "headline": "What's the moment?",
+  "placeholder": "Say the moment, like: Sunday morning, balcony",
+  "query": "Rainy night, driving home",
+  "suggestTitle": "Try saying",
+  "suggestions": [
+   "Sunday morning, balcony, coffee",
+   "Working late, last train home",
+   "The beach, half an hour before sunset"
+  ],
+  "recentTitle": "Recent",
+  "kicker": "Moment Radio",
+  "picking": "Picking songs",
+  "pickedOf": "{n} / 48 picked",
+  "picked": "Ready · All night, no repeats",
+  "moods": [
+   "Rain",
+   "Slow",
+   "Synth",
+   "Late night"
+  ],
+  "tracks": [
+   47,
+   1,
+   39,
+   3,
+   5,
+   35,
+   21,
+   61
+  ],
+  "footer": "48 songs · 3 hr 12 min",
+  "footerSub": "Lossless · Plays straight through"
+ },
+ "lyricsA": [
+  {
+   "t": 61.0,
+   "text": "The rain put the whole city on mute"
+  },
+  {
+   "t": 66.2,
+   "text": "Just the wipers, keeping time for me"
+  },
+  {
+   "t": 68.6,
+   "text": "A long red light, like words left unsaid"
+  },
+  {
+   "t": 71.1,
+   "text": "The map says twelve more kilometres"
+  },
+  {
+   "t": 73.7,
+   "text": "I turn it up just past my heartbeat"
+  },
+  {
+   "t": 76.3,
+   "text": "In the mirror, the neon melts away"
+  },
+  {
+   "t": 78.9,
+   "text": "You said the road home can take its time"
+  },
+  {
+   "t": 81.5,
+   "text": "So let this song go round once more"
+  },
+  {
+   "t": 84.2,
+   "text": "Still raining, and the city's still awake"
+  }
+ ],
+ "playing": {
+  "context": "From Moment Radio",
+  "contextTitle": "Rainy Night Drive",
+  "track": 47,
+  "dur": 226,
+  "start": 67.4,
+  "output": "Headphones · Spatial Audio"
+ },
+ "spatial": {
+  "title": "Spatial Audio",
+  "track": 3,
+  "front": "Front",
+  "back": "Back",
+  "left": "L",
+  "right": "R",
+  "head": "Head",
+  "locked": "Locked",
+  "sources": [
+   {
+    "label": "Vocals",
+    "az": 0,
+    "r": 0.42
+   },
+   {
+    "label": "Bass",
+    "az": -58,
+    "r": 0.6
+   },
+   {
+    "label": "Drums",
+    "az": 132,
+    "r": 0.58
+   },
+   {
+    "label": "Pad",
+    "az": 200,
+    "r": 0.9,
+    "wide": 110
+   }
+  ],
+  "tracking": "Head tracking",
+  "trackingSub": "Turn your head. The sound stays put.",
+  "meters": "Source levels",
+  "live": "Live",
+  "nowPlaying": "Now Playing"
+ },
+ "room": {
+  "label": "Listen Together",
+  "invite": "Invite",
+  "title": "Friday Night Drive",
+  "sync": "In sync · 38 ms delay",
+  "count": "4 listening",
+  "host": "Host",
+  "members": [
+   {
+    "mono": "L",
+    "city": "Shanghai",
+    "time": "23:41",
+    "ms": "Host",
+    "colors": [
+     "#3CE6B4",
+     "#8FF0D2"
+    ]
+   },
+   {
+    "mono": "Z",
+    "city": "Chengdu",
+    "time": "23:41",
+    "ms": "21 ms",
+    "colors": [
+     "#4A4740",
+     "#8A857A"
+    ]
+   },
+   {
+    "mono": "A",
+    "city": "Taipei",
+    "time": "23:41",
+    "ms": "26 ms",
+    "colors": [
+     "#3B4447",
+     "#7C8A8D"
+    ]
+   },
+   {
+    "mono": "M",
+    "city": "Berlin",
+    "time": "16:41",
+    "ms": "38 ms",
+    "colors": [
+     "#45404A",
+     "#857E8C"
+    ]
+   }
+  ],
+  "beatLeft": "4 devices",
+  "beatRight": "Same beat",
+  "lyricLabel": "Word-by-word lyrics",
+  "track": 63,
+  "lyrics": [
+   "Headlights read the night for us",
+   "You hear this beat too",
+   "We breathe in time"
+  ],
+  "reactions": [
+   "note1",
+   "note",
+   "heart"
+  ],
+  "reactHint": "Tap to react",
+  "upNext": "Up Next",
+  "next": 43
+ },
+ "library": {
+  "title": "Library",
+  "segments": [
+   "All",
+   "Playlists",
+   "Albums",
+   "Artists"
+  ],
+  "forYou": "For You",
+  "fresh": "New",
+  "history": "Moment Radio history",
+  "seeAll": "See all",
+  "forYouIds": [
+   23,
+   63,
+   13,
+   27,
+   59,
+   21
+  ],
+  "freshIds": [
+   11,
+   17,
+   25,
+   19,
+   45,
+   29,
+   33,
+   61
+  ],
+  "historyItems": [
+   {
+    "q": "Rainy night, driving home",
+    "meta": "48 songs · Today",
+    "covers": [
+     47,
+     1,
+     39,
+     3
+    ]
+   },
+   {
+    "q": "Sunday morning, balcony, coffee",
+    "meta": "36 songs · Sun",
+    "covers": [
+     9,
+     33,
+     49,
+     11
+    ]
+   },
+   {
+    "q": "Working late, last train home",
+    "meta": "52 songs · Wed",
+    "covers": [
+     57,
+     15,
+     37,
+     53
+    ]
+   }
+  ],
+  "newBadge": "NEW"
+ },
+ "web": {
+  "search": "Search music",
+  "nav": [
+   {
+    "label": "Moment Radio",
+    "icon": "radio"
+   },
+   {
+    "label": "Library",
+    "icon": "library"
+   },
+   {
+    "label": "Listen Together",
+    "icon": "users"
+   }
+  ],
+  "playlistsTitle": "Your playlists",
+  "playlists": [
+   {
+    "name": "Friday Night Drive",
+    "sub": "Listen Together · 4",
+    "cover": 23
+   },
+   {
+    "name": "Rainy Night Drive",
+    "sub": "Moment Radio · 48 songs",
+    "cover": 47,
+    "on": true
+   },
+   {
+    "name": "Sunday morning, balcony",
+    "sub": "Moment Radio · 36 songs",
+    "cover": 9
+   },
+   {
+    "name": "Lossless Picks",
+    "sub": "24-bit / 192 kHz",
+    "cover": 13
+   },
+   {
+    "name": "Spatial Audio Mix",
+    "sub": "Spatial Audio · 30 songs",
+    "cover": 3
+   },
+   {
+    "name": "Late-Night Synths",
+    "sub": "Playlist · 64 songs",
+    "cover": 21
+   },
+   {
+    "name": "City Walks",
+    "sub": "Playlist · 40 songs",
+    "cover": 27
+   },
+   {
+    "name": "Low Tide Radio",
+    "sub": "Playlist · 27 songs",
+    "cover": 15
+   },
+   {
+    "name": "Tide & Tally",
+    "sub": "Artist",
+    "cover": 41
+   }
+  ],
+  "crumb": [
+   "Moment Radio",
+   "Rainy Night Drive"
+  ],
+  "kicker": "Moment Radio · Made for you",
+  "title": "Rainy Night Drive",
+  "sub": "A whole night from one sentence. Plays straight through, no repeats.",
+  "meta": [
+   "48 songs",
+   "3 hr 12 min",
+   "Lossless"
+  ],
+  "playLabel": "Play",
+  "pauseLabel": "Pause",
+  "mosaic": [
+   47,
+   39,
+   1,
+   3,
+   35,
+   21,
+   61,
+   9,
+   5
+  ],
+  "cols": [
+   "#",
+   "Title",
+   "Mood",
+   "BPM",
+   "Quality",
+   "Time"
+  ],
+  "rows": [
+   {
+    "id": 47,
+    "moods": [
+     "Rain",
+     "Slow"
+    ]
+   },
+   {
+    "id": 1,
+    "moods": [
+     "Synth",
+     "Late night"
+    ]
+   },
+   {
+    "id": 39,
+    "moods": [
+     "Late night",
+     "Slow"
+    ]
+   },
+   {
+    "id": 3,
+    "moods": [
+     "Synth"
+    ]
+   },
+   {
+    "id": 5,
+    "moods": [
+     "Rain",
+     "Synth"
+    ]
+   },
+   {
+    "id": 35,
+    "moods": [
+     "Rain"
+    ]
+   },
+   {
+    "id": 21,
+    "moods": [
+     "Late night",
+     "Synth"
+    ]
+   },
+   {
+    "id": 61,
+    "moods": [
+     "Slow"
+    ]
+   },
+   {
+    "id": 9,
+    "moods": [
+     "Late night"
+    ]
+   }
+  ],
+  "nowPlaying": "Now Playing",
+  "lyricsTitle": "Lyrics",
+  "upNext": "Up Next",
+  "nextIds": [
+   1,
+   39
+  ]
+ }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Product Launch Film</title>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+<link rel="stylesheet" href="css/film2.css">
+</head>
+<body>
+<div class="stage" id="stage"><canvas id="gl" width="1920" height="1080"></canvas><div class="overlay" id="overlay"></div></div>
+<script src="js/engine.js"></script>
+<script type="module">
+// Page contract for render.mjs / stills.mjs: window.__ready (Promise), window.__seek(t), window.__duration, window.__events.
+// Query: ?inputs=<inputs json relative to this page>  &scale=0.5 (drafts)  &t=<seconds, quick look in a browser>
+//        &cut=<name>: a short version from inputs.cuts[name] = [[from, to], ...] in film seconds, played back to back
+import { Stage3D } from "./js/stage3d.js";
+import { director } from "./js/film2.js";
+const q = new URLSearchParams(location.search);
+let ready, fail; window.__ready = new Promise((r, j) => { ready = r; fail = j; });
+window.addEventListener("error", (e) => fail(e.error || new Error(e.message)));
+window.addEventListener("unhandledrejection", (e) => fail(e.reason));
+try {
+  const I = await fetch(q.get("inputs") || "../inputs.en.json").then((r) => { if (!r.ok) throw new Error("inputs"); return r.json(); });
+  if (I.product.theme) { document.documentElement.classList.add("theme-" + I.product.theme); document.getElementById("stage").classList.add("theme-" + I.product.theme); }
+  for (const [k, v] of Object.entries(I.product.tokens || {})) document.documentElement.style.setProperty(k, v);
+  const SC = parseFloat(q.get("scale") || "1");
+  if (SC !== 1) { document.getElementById("stage").style.transform = `scale(${SC})`; document.body.style.width = 1920 * SC + "px"; document.body.style.height = 1080 * SC + "px"; }
+  await document.fonts.load('400 100px "Display Serif"'); await document.fonts.load('400 100px "Display Serif CJK"');
+  await document.fonts.load('500 34px "Film Sans"'); await document.fonts.load('500 34px "Film CJK"');
+  await document.fonts.load('800 100px "Film Sans"'); await document.fonts.load('900 100px "Film CJK"');
+  await document.fonts.load('700 100px "Film Sans"'); await document.fonts.load('800 100px "Film CJK"');
+  const st = new Stage3D(document.getElementById("gl"), { brand: I.product.brand || 0x3ce6b4, screens: I.screens, bloom: I.post?.bloom, grain: I.post?.grain });
+  const UNTIL = q.get("until") ? +q.get("until") : null;
+  if (UNTIL != null) { I.shots = I.shots.filter((S) => S.in < UNTIL + 0.4); I.timing.end = Math.min(I.timing.end, UNTIL); }
+  for (const S of I.shots) await st.add(S);
+  const D = director(st, document.getElementById("overlay"), I);
+  let seek = (t) => D.seek(t), dur = D.duration;
+  const CUT = q.get("cut");
+  if (CUT) {
+    // a cut is a list of film-time segments played back to back (hard cuts on the music's beats)
+    const segs = (I.cuts || {})[CUT]; if (!segs) throw new Error("no cut " + CUT + " in inputs.cuts");
+    const map = []; let o = 0; for (const [a, b] of segs) { map.push({ o, a, b }); o += b - a; }
+    dur = o; window.__cutMap = map;
+    seek = (t) => { const m = map.find((m) => t < m.o + (m.b - m.a)) || map[map.length - 1]; return D.seek(Math.min(m.b - 1e-4, m.a + Math.max(0, t - m.o))); };
+  }
+  window.__duration = dur; window.__events = D.events; window.__director = D; window.__stage = st;
+  window.__seek = seek;
+  await seek(+(q.get("t") || 0));
+  ready();
+} catch (e) { console.error(e); fail(e); }
+</script>
+</body>
+</html>

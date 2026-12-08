@@ -1,0 +1,90 @@
+/* Tonnari site (fictional example product). Dark, editorial: Instrument Serif + Noto Serif SC for display, Inter + Noto Sans SC for text.
+   Ink #07080B, paper #F2F1EE, greys #A3A6B0 / #6B6F7A, ultramarine #3CE6B4 (tint #8FF0D2). Fonts: ../fonts/fonts.css. */
+:root { --ink: #07080B; --ink-2: #0C0D12; --text: #F2F1EE; --sub: #A3A6B0; --faint: #6B6F7A; --ultra: #3CE6B4; --tint: #8FF0D2; --tint-2: #C6F7E8;
+  --hair: rgba(255, 255, 255, .09); --sans: "Inter", "Noto Sans SC", system-ui, sans-serif; --serif: "Instrument Serif", "Noto Serif SC", serif; --serif-sc: "Noto Serif SC", "Instrument Serif", serif; }
+* { box-sizing: border-box; }
+html { background: var(--ink); }
+body { margin: 0; width: 1440px; background: var(--ink); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; line-break: strict; word-break: keep-all; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2 { font-family: var(--serif-sc); font-weight: 600; margin: 0; letter-spacing: -.01em; }
+
+.nav { position: sticky; top: 0; z-index: 10; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px;
+  background: rgba(7, 8, 11, .72); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); box-shadow: inset 0 -1px 0 var(--hair); }
+.brand img { height: 24px; width: auto; }
+.nav nav { display: flex; gap: 36px; font-size: 14.5px; color: var(--sub); }
+.nav .right { display: flex; align-items: center; gap: 14px; }
+.sample { display: inline-block; font-size: 12px; color: var(--sub); padding: 3px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); margin-right: 10px; line-height: 1.5; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 26px; border-radius: 24px; font-weight: 600; font-size: 16px; }
+.btn.sm { height: 34px; padding: 0 16px; font-size: 14px; border-radius: 17px; background: var(--text); color: var(--ink); }
+.btn.primary { background: linear-gradient(180deg, #4DEBBE, #22C493); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 12px 30px rgba(60, 230, 180, .35); }
+.btn.ghost { color: var(--text); background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.link { font-size: 16px; font-weight: 500; color: var(--tint); }
+
+/* hero */
+.hero { position: relative; text-align: center; padding: 96px 0 0; }
+.eyebrow { margin: 0 0 22px; font-size: 15px; font-weight: 500; color: var(--sub); letter-spacing: .02em; }
+.hero h1 { font-size: 168px; line-height: 1.02; letter-spacing: -.03em; background: linear-gradient(180deg, #FFFFFF 30%, #C6F7E8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { margin: 26px auto 0; max-width: 760px; font-size: 21px; line-height: 1.65; color: var(--sub); }
+.ctas { margin-top: 34px; display: flex; gap: 14px; justify-content: center; align-items: center; }
+.ctas .link { margin-left: 12px; }
+.hero .shot { position: relative; margin: 72px 0 0; aspect-ratio: 16 / 9; overflow: hidden; }
+.hero .shot img { width: 100%; height: 100%; object-fit: cover; }
+.hero .shot::before { content: ""; position: absolute; inset: 0 0 auto; height: 16%; background: linear-gradient(180deg, var(--ink), transparent); z-index: 1; }
+.hero .shot::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(0deg, var(--ink), transparent); }
+
+/* features */
+.feature { display: grid; grid-template-columns: 552px 1fr; gap: 72px; align-items: center; padding: 140px 120px; position: relative; }
+.feature.flip { grid-template-columns: 1fr 552px; }
+.feature.flip .copy { order: 2; }
+.feature::before { content: ""; position: absolute; left: 120px; right: 120px; top: 0; height: 1px; background: var(--hair); }
+.tag { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; font-size: 14px; font-weight: 600; color: var(--tint); letter-spacing: .04em; }
+.tag span { font-family: var(--sans); font-variant-numeric: tabular-nums; color: var(--faint); font-weight: 500; }
+.feature h2 { font-size: 64px; line-height: 1.14; }
+.copy > p { margin: 26px 0 0; font-size: 18px; line-height: 1.75; color: var(--sub); max-width: 520px; }
+.facts { list-style: none; margin: 38px 0 0; padding: 0; max-width: 520px; }
+.facts li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 15px 0; border-top: 1px solid var(--hair); font-size: 15px; }
+.facts li:last-child { border-bottom: 1px solid var(--hair); }
+.facts b { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.facts span { color: var(--sub); }
+.phone { margin: 0; justify-self: center; width: 390px; position: relative; filter: drop-shadow(0 40px 80px rgba(0, 0, 0, .6)) drop-shadow(0 0 1px rgba(255, 255, 255, .25)); }
+.phone::before { content: ""; position: absolute; inset: 10% -30%; background: radial-gradient(closest-side, rgba(60, 230, 180, .22), transparent); z-index: -1; filter: blur(10px); }
+.pair { display: flex; gap: 28px; justify-content: center; align-items: flex-start; }
+.pair .phone { width: 340px; }
+.pair .phone.lift { margin-top: 64px; }
+
+/* numbers */
+.numbers { position: relative; height: 460px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.wall { position: absolute; left: -80px; right: -80px; top: 50%; transform: translateY(-50%) rotate(-4deg); display: grid; grid-template-columns: repeat(16, 1fr); gap: 10px; opacity: .34; }
+.wall img { width: 100%; aspect-ratio: 1; border-radius: 6px; }
+.numbers::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 90% at 50% 50%, rgba(7, 8, 11, .82), rgba(7, 8, 11, .45) 70%, rgba(7, 8, 11, .2)),
+  linear-gradient(180deg, var(--ink), transparent 22%, transparent 78%, var(--ink)); }
+.nums { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); width: 1200px; }
+.nums div { text-align: center; padding: 0 24px; border-left: 1px solid var(--hair); }
+.nums div:first-child { border-left: 0; }
+.nums b { display: block; font-family: var(--serif); font-weight: 400; font-size: 76px; line-height: 1.1; letter-spacing: -.02em; font-feature-settings: "palt";
+  background: linear-gradient(180deg, #C6F7E8, #2CCB9C); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; }
+.nums b { font-family: "Instrument Serif", "Noto Serif SC", serif; }
+.nums span { display: block; margin-top: 10px; font-size: 16px; color: var(--sub); }
+
+/* web */
+.web { position: relative; padding: 140px 120px 160px; }
+.web::before { content: ""; position: absolute; left: 120px; right: 120px; top: 0; height: 1px; background: var(--hair); }
+.web .head { max-width: 760px; }
+.web h2 { font-size: 64px; line-height: 1.14; }
+.web .head p:last-child { margin: 24px 0 0; font-size: 18px; line-height: 1.75; color: var(--sub); }
+.browser { margin: 64px 0 0; width: 1080px; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 50px 100px rgba(0, 0, 0, .6); }
+.phone.small { position: absolute; right: 120px; bottom: 110px; width: 280px; }
+
+/* download */
+.download { text-align: center; padding: 150px 0 140px; position: relative; overflow: hidden; }
+.download::before { content: ""; position: absolute; left: 50%; top: 40px; width: 900px; height: 600px; margin-left: -450px; background: radial-gradient(closest-side, rgba(60, 230, 180, .2), transparent); }
+.download > * { position: relative; }
+.download .mark { width: 72px; height: 72px; margin: 0 auto 30px; }
+.download h2 { font-size: 96px; line-height: 1.05; }
+.download p { margin: 18px 0 0; font-size: 19px; color: var(--sub); }
+.download .url { margin-top: 30px; font-size: 15px; color: var(--faint); letter-spacing: .04em; }
+
+footer { display: flex; align-items: center; gap: 40px; padding: 40px 120px 56px; border-top: 1px solid var(--hair); }
+footer img { height: 20px; width: auto; flex: none; }
+footer p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--faint); }

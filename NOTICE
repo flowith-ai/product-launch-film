@@ -1,0 +1,30 @@
+Product Launch Film
+
+Code and original assets
+  The code in this repository and its original assets (the Tonnari sample product: name, logo, app screens, website,
+  covers drawn in code; the Blender world and tonearm) are under the MIT licence in LICENSE.
+
+Third-party material (not covered by the MIT licence; listed file by file in LICENSES.md)
+  Fonts: Inter, Instrument Serif, Noto Sans SC, Noto Serif SC, under the SIL Open Font License 1.1
+    (kit/fonts/licenses/). Noto Sans SC and Noto Serif SC are in the media pack of the release.
+  three.js (kit/vendor/three) under the MIT licence; see kit/vendor/three/LICENSE.
+  3D models, textures and sky from Poly Haven and ambientCG, CC0 1.0. Not in the repository: npm run assets
+    downloads them from their sites.
+  Twelve cover photos cropped from Poly Haven HDRI previews, CC0 1.0 (examples/tonnari/covers/photo/).
+  Sound effects from Freesound, CC0 1.0 (kit/media/sfx/).
+
+Soundtrack
+  kit/media/music/bgm-source.mp3 was generated with the music model (Seed Audio 1.5) on a Flowith canvas for this film;
+  kit/media/music/bgm.mp3 is the same track cut to the film's 30.8 s. They are not covered by the MIT licence. They are
+  included so the sample film can be rebuilt as released; for your own film, generate or license your own music.
+
+Sample product
+  Tonnari is fictional. tonnari.example is a reserved example domain (RFC 2606) and points nowhere. All song titles,
+  artists, lyrics, station names, people's initials and numbers in the sample are made up.
+
+Trademarks
+  Flowith is a trademark of Flowith. Claude and Claude Code are trademarks of Anthropic, PBC. Codex is a trademark of
+  OpenAI. Blender is a trademark of the Blender Foundation. Chrome is a trademark of Google LLC. Apple, Mac and macOS
+  are trademarks of Apple Inc. NVIDIA and OptiX are trademarks of NVIDIA Corporation. They are named only to say how
+  the project was made or what it runs on; nothing here implies endorsement by their owners. The film shows no real
+  brand, logo or person.

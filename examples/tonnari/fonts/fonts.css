@@ -1,0 +1,7 @@
+/* Tonnari type (all SIL OFL 1.1, files in kit/fonts). UI: Inter + Noto Sans SC. Display: Instrument Serif + Noto Serif SC.
+   Noto Sans SC and Noto Serif SC come with the media pack (npm run plates). */
+@font-face { font-family: "Inter"; src: url("../../../kit/fonts/Inter[opsz,wght].ttf"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Noto Sans SC"; src: url("../../../kit/fonts/NotoSansSC[wght].ttf"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Instrument Serif"; src: url("../../../kit/fonts/InstrumentSerif-Regular.ttf"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Instrument Serif"; src: url("../../../kit/fonts/InstrumentSerif-Italic.ttf"); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: "Noto Serif SC"; src: url("../../../kit/fonts/NotoSerifSC[wght].ttf"); font-weight: 200 900; font-display: block; }

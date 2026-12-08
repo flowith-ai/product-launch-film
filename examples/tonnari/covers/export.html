@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Tonnari covers · export</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  body { margin: 0; background: #07080B; color: #A3A6B0; font: 12px Inter, "Noto Sans SC", sans-serif; }
+  #sheet { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; width: 1440px; }
+  #sheet canvas { width: 180px; height: 180px; display: block; }
+</style>
+</head>
+<body>
+<!-- Renders the 64 generative covers. View it to see a contact sheet; tools/page.mjs --export writes
+     png/NN.png (512 px), atlas.png (8×8, 4096 px, cover NN at column NN%8, row floor(NN/8)), covers.json and the
+     square photo crops in photo/. Photo sources: Poly Haven CC0 panoramas; the square crops in photo/ are used. -->
+<div id="sheet"></div>
+<script src="covers.js"></script>
+<script>
+(async () => {
+  const { CATALOG, draw, dominant } = TonnariCovers;
+  const S = 512;
+  const fams = ['600 20px "Inter"', '400 20px "Instrument Serif"', 'italic 400 20px "Instrument Serif"', '600 20px "Noto Sans SC"', '700 20px "Noto Serif SC"'];
+  const loadFonts = Promise.all(fams.map((f) => document.fonts.load(f, "Aa 雨夜回家晚安高速公路"))).then(() => document.fonts.ready);
+  const loadImg = (src) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+  const ids = [...new Set(CATALOG.filter((e) => e.photo).map((e) => e.photo))];
+  const images = {}, crops = [];
+  for (const id of ids) {
+    let img = null, fromRaw = false;
+    if (!img) img = await loadImg(`photo/${id}.jpg`);
+    if (!img) continue;
+    if (fromRaw) {
+      // square crop from the front of the 2:1 panorama: 60 % of its height, horizon placed 60 % down (more sky,
+      // none of the stretched ground near the bottom pole), saved for reuse
+      const c = document.createElement("canvas"); c.width = c.height = 640; const x = c.getContext("2d");
+      const side = img.height * 0.6, top = img.height * 0.49 - side * 0.6;
+      x.drawImage(img, (img.width - side) / 2, top, side, side, 0, 0, 640, 640);
+      crops.push({ file: `photo/${id}.jpg`, data: c.toDataURL("image/jpeg", 0.92) });
+      images[id] = c;
+    } else images[id] = img;
+  }
+  await loadFonts;
+  const sheet = document.getElementById("sheet"), canv = [];
+  for (const e of CATALOG) {
+    const c = document.createElement("canvas"); c.width = c.height = S;
+    draw(c.getContext("2d", { willReadFrequently: true }), S, e, images);
+    sheet.append(c); canv.push(c);
+  }
+  window.__export = () => {
+    const files = [...crops];
+    const atlas = document.createElement("canvas"); atlas.width = atlas.height = S * 8; const ax = atlas.getContext("2d");
+    const meta = CATALOG.map((e, i) => {
+      files.push({ file: `png/${String(i).padStart(2, "0")}.png`, data: canv[i].toDataURL("image/png") });
+      if (i < 64) ax.drawImage(canv[i], (i % 8) * S, Math.floor(i / 8) * S);
+      return { id: i, file: `png/${String(i).padStart(2, "0")}.png`, title: e.title, artist: e.artist, style: e.style, palette: e.pal,
+        colors: dominant(canv[i]), dur: e.dur, bpm: e.bpm, hires: e.hires, ...(e.photo ? { photo: e.photo, photoLicense: "CC0-1.0 (Poly Haven)" } : {}) };
+    });
+    files.push({ file: "atlas.png", data: atlas.toDataURL("image/png") });
+    files.push({ file: "covers.json", text: JSON.stringify({ note: "Fictional catalogue for the Tonnari example product. All titles and artists are original. Atlas: 8x8, 512 px cells, cover id at column id%8, row floor(id/8), row 0 at top.", size: S, atlas: { file: "atlas.png", cols: 8, rows: 8 }, covers: meta }, null, 1) });
+    return files;
+  };
+  window.__seek = () => {};
+  window.__readyResolve();
+})();
+window.__ready = new Promise((r) => (window.__readyResolve = r));
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Tonnari · screen panel</title>
+<!-- One Tonnari screen alone, native size × scale.  panel.html?screen=radio|playing|spatial|room|library|web&scale=2&bg=ink|paper|none[&t=2.5][&flat=1]
+     Page contract (tools/stills.mjs, tools/render.mjs): window.__ready (Promise), window.__seek(t) sets the screen to local time t.
+     Viewport should be (w × scale) by (h × scale): phone 390×844, web 1440×900. Without __seek calls the page shows ?t= (default 6).
+     bg: the UI is light, so the opaque page ground is the panel's own warm white (#F7F6F3). "ink" is kept as an alias of "paper"
+     because tools/build-ui.mjs asks for bg=ink: its JPEG frames are rounded by the 3D stage's mask at 0.96 × radius, so the corner
+     sliver outside the UI's own rounding must be the panel colour, not black. bg=none = transparent (PNG captures, compositing). -->
+<style>
+  html, body { margin: 0; overflow: hidden; }
+  body.ink { background: #F7F6F3; }
+  body.none { background: transparent; }
+  #stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="tonnari-ui.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const id = q.get("screen") || "radio", scale = +(q.get("scale") || 1), bg = q.get("bg") || "ink";
+  document.body.className = bg === "none" ? "none" : "ink";
+  let scr = null;
+  window.__seek = (t) => { if (scr) scr.set(+t); };
+  window.__ready = ProductUI.ready.then(() => {
+    scr = ProductUI.make(id, q.get("flat") ? { radius: null } : {});
+    const st = document.getElementById("stage");
+    st.style.width = scr.w + "px"; st.style.height = scr.h + "px";
+    st.style.transform = `scale(${scale})`;
+    st.append(scr.el);
+    window.__duration = 8; window.__size = { w: scr.w * scale, h: scr.h * scale };
+    scr.set(q.has("t") ? +q.get("t") : 6);
+    return document.fonts.ready;
+  });
+</script>
+</body>
+</html>

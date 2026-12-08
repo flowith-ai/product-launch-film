@@ -1,0 +1,125 @@
+{
+ "dur": 30.8,
+ "music": {
+  "src": "../../../kit/media/music/bgm.mp3",
+  "offset": 0.0,
+  "gain": -1,
+  "fadeIn": 0.02,
+  "fadeOut": 0.6
+ },
+ "sfx": [
+  {
+   "t": 0.02,
+   "src": "../../../kit/media/sfx/sub-impact_394642.wav",
+   "gain": -9
+  },
+  {
+   "t": 0.12,
+   "src": "../../../kit/media/sfx/glass-tap_262958.wav",
+   "gain": -17
+  },
+  {
+   "t": 3.8,
+   "src": "../../../kit/media/sfx/swoosh-light_59988.wav",
+   "gain": -17
+  },
+  {
+   "t": 7.14,
+   "src": "../../../kit/media/sfx/whoosh-low_830856.wav",
+   "gain": -14
+  },
+  {
+   "t": 8.8,
+   "src": "../../../kit/media/sfx/swoosh-light_59988.wav",
+   "gain": -17
+  },
+  {
+   "t": 9.95,
+   "src": "../../../kit/media/sfx/riser-short_685256.wav",
+   "gain": -16,
+   "len": 0.55
+  },
+  {
+   "t": 10.5,
+   "src": "../../../kit/media/sfx/impact-short-heavy_522091.wav",
+   "gain": -12
+  },
+  {
+   "t": 13.8,
+   "src": "../../../kit/media/sfx/swoosh-light_59988.wav",
+   "gain": -17
+  },
+  {
+   "t": 16.8,
+   "src": "../../../kit/media/sfx/swoosh-light_59988.wav",
+   "gain": -17
+  },
+  {
+   "t": 19.64,
+   "src": "../../../kit/media/sfx/whoosh-low_830856.wav",
+   "gain": -14
+  },
+  {
+   "t": 23.8,
+   "src": "../../../kit/media/sfx/swoosh-light_59988.wav",
+   "gain": -17
+  },
+  {
+   "t": 7.54,
+   "src": "../../../kit/media/sfx/tick-soft_528561.wav",
+   "gain": -17
+  },
+  {
+   "t": 18.57,
+   "src": "../../../kit/media/sfx/tick-soft_528561.wav",
+   "gain": -17
+  },
+  {
+   "t": 5.74,
+   "src": "../../../kit/media/sfx/envelope-slide_444431.wav",
+   "gain": -19
+  },
+  {
+   "t": 6.3,
+   "src": "../../../kit/media/sfx/envelope-slide_444431.wav",
+   "gain": -19
+  },
+  {
+   "t": 6.86,
+   "src": "../../../kit/media/sfx/envelope-slide_444431.wav",
+   "gain": -19
+  },
+  {
+   "t": 12.04,
+   "src": "../../../kit/media/sfx/shimmer-fragment_562196.wav",
+   "gain": -16
+  },
+  {
+   "t": 15.85,
+   "src": "../../../kit/media/sfx/glass-ping_745014.wav",
+   "gain": -21
+  },
+  {
+   "t": 18.9,
+   "src": "../../../kit/media/sfx/swell-rise_334525.wav",
+   "gain": -17,
+   "len": 1.1
+  },
+  {
+   "t": 20.0,
+   "src": "../../../kit/media/sfx/dramatic-hit_222517.wav",
+   "gain": -12
+  },
+  {
+   "t": 25.45,
+   "src": "../../../kit/media/sfx/swoosh-medium_169867.wav",
+   "gain": -21
+  },
+  {
+   "t": 25.9,
+   "src": "../../../kit/media/sfx/shimmer-chime_879797.wav",
+   "gain": -15
+  }
+ ],
+ "_note": "Tonnari example mix: node tools/mix2.mjs --cues examples/tonnari/audio/cues.json --out out/mix.wav (paths are relative to this file)"
+}

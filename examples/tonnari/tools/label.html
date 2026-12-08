@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Tonnari record label (side A)</title>
+<!-- The centre label of the record in the film world (hall.py reads blender/label.png).
+     node tools/page.mjs --page tools/label.html --shot blender/label.png --w 2048 --h 2048 --transparent -->
+<style>
+  @font-face { font-family: "L Sans"; src: url("../../../kit/fonts/Inter[opsz,wght].ttf"); font-weight: 100 900; }
+  @font-face { font-family: "L CJK"; src: url("../../../kit/fonts/NotoSansSC[wght].ttf"); font-weight: 100 900; }
+  html, body { margin: 0; background: transparent; }
+  .lab { position: relative; width: 2048px; height: 2048px; border-radius: 50%; overflow: hidden;
+         background: radial-gradient(circle at 50% 50%, #F1EEE7 0%, #ECE8E0 62%, #E6E2D9 100%); font-family: "L Sans", "L CJK", sans-serif; color: #111214; }
+  .ring { position: absolute; inset: 0; }
+  .word { position: absolute; left: 50%; top: 520px; transform: translateX(-50%); height: 230px; }
+  .line { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; text-align: center; }
+  .tag { top: 800px; font-size: 64px; font-weight: 700; letter-spacing: 0.04em; }
+  .meta { top: 1300px; font-size: 44px; font-weight: 600; letter-spacing: 0.16em; color: #3E4148; }
+  .meta2 { top: 1380px; font-size: 40px; font-weight: 500; letter-spacing: 0.08em; color: #5C6069; }
+  .side { top: 1500px; font-size: 120px; font-weight: 800; letter-spacing: -0.02em; }
+  .dot { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: #3CE6B4; left: 1418px; top: 1010px; }
+  .hairline { position: absolute; left: 50%; top: 50%; width: 1720px; height: 1720px; margin: -860px 0 0 -860px; border-radius: 50%; box-shadow: inset 0 0 0 3px rgba(17,18,20,.16); }
+  .hole { position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; box-shadow: 0 0 0 4px rgba(17,18,20,.22); }
+</style>
+</head>
+<body>
+<div class="lab">
+  <svg class="ring" viewBox="0 0 2048 2048">
+    <defs><path id="c" d="M1024 1024 m-900 0 a900 900 0 1 1 1800 0 a900 900 0 1 1 -1800 0"/></defs>
+    <text font-family="L Sans, L CJK" font-size="40" font-weight="600" letter-spacing="10" fill="#5C6069">
+      <textPath href="#c" startOffset="0">TONNARI · 听见此刻 · SIDE A · 33⅓ RPM · STEREO · 示例产品 · TNR-001 · TONNARI · 听见此刻 · SIDE A · 33⅓ RPM · STEREO · 示例产品 · TNR-001 ·</textPath>
+    </text>
+  </svg>
+  <div class="hairline"></div>
+  <img class="word" src="../brand/wordmark-on-light.svg" alt="">
+  <div class="line tag">听见此刻。</div>
+  <div class="hole"></div>
+  <div class="line meta">SIDE A · 33⅓ RPM</div>
+  <div class="line meta2">示例产品 · TNR-001</div>
+  <div class="line side">A</div>
+</div>
+<script>
+window.__ready = document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
+window.__seek = () => {};
+</script>
+</body>
+</html>

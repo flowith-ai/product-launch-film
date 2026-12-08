@@ -1,0 +1,23 @@
+{
+  "name": "product-launch-film",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A 30-second launch film for an app or online service, made entirely in code: Blender Python for the 3D world, HTML/JS for the interface and type, ffmpeg to put it together.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "chrome": "browsers install chrome@stable --path .chrome",
+    "plates": "bash tools/fetch-plates.sh",
+    "ui": "node tools/build-ui.mjs",
+    "stills": "node tools/stills.mjs",
+    "film": "node tools/film.mjs",
+    "assets": "bash tools/fetch-assets.sh",
+    "contrast": "python3 tools/contrast.py"
+  },
+  "devDependencies": {
+    "@puppeteer/browsers": "^3.3.1"
+  }
+}

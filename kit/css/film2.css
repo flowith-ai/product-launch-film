@@ -1,0 +1,122 @@
+/* Product Launch Film kit v2 · type layer. Display: Instrument Serif + Noto Serif SC. Text: Inter + Noto Sans SC. */
+@font-face { font-family: "Display Serif"; src: url("../fonts/InstrumentSerif-Regular.ttf"); font-display: block; }
+@font-face { font-family: "Display Serif CJK"; src: url("../fonts/NotoSerifSC[wght].ttf"); font-weight: 200 900; font-display: block; }
+@font-face { font-family: "Film Sans"; src: url("../fonts/Inter[opsz,wght].ttf"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Film CJK"; src: url("../fonts/NotoSansSC[wght].ttf"); font-weight: 100 900; font-display: block; }
+:root { --ink: #07080B; --paper: #F2F1EE; --muted: #A3A6B0; --faint: #6B6F7A; --brand: #3CE6B4; --brand-l: #8FF0D2;
+        --big-top: #E2FCF3; --big-bot: #3CE6B4; }
+html, body { margin: 0; background: var(--ink); overflow: hidden; }
+.stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--ink); }
+#gl { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+.overlay { position: absolute; inset: 0; pointer-events: none; font-family: "Film Sans", "Film CJK", sans-serif; color: var(--paper);
+           -webkit-font-smoothing: antialiased; font-kerning: normal; }
+
+/* captions: two layers */
+.cap { position: absolute; left: 0; right: 0; text-align: center; text-shadow: 0 1px 18px rgba(0,0,0,.55); }
+.cap.pos-bottom { top: 912px; }
+.cap.pos-top { top: 96px; }
+.cap.pos-left { left: 120px; right: auto; top: 860px; text-align: left; }
+.cap.pos-right { right: 120px; left: auto; top: 860px; text-align: right; }
+.cap-main { font-size: 34px; font-weight: 500; letter-spacing: 0.01em; line-height: 1.25; }
+.cap-sub { margin-top: 10px; font-size: 22px; font-weight: 400; color: var(--muted); letter-spacing: 0.02em; line-height: 1.3; }
+.cap span { display: inline-block; white-space: pre; }
+
+/* big type: display serif with the brand gradient */
+.big { position: absolute; line-height: 1; white-space: nowrap; }
+.big-main { font-family: "Display Serif", "Display Serif CJK", serif; font-weight: 400; letter-spacing: -0.01em; }
+.big-main span { display: inline-block; white-space: pre;
+  background: linear-gradient(180deg, var(--big-top) 0%, var(--big-bot) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-bottom: 0.08em; }
+.big-main span.cjk { font-family: "Display Serif CJK", serif; font-weight: 500; font-size: 0.86em; }
+.big.statement .big-main span { background: linear-gradient(180deg, #FFFFFF 0%, #D9D9DC 100%); -webkit-background-clip: text; background-clip: text; }
+.big.statement .big-main span.em { background: linear-gradient(180deg, var(--big-top) 0%, var(--big-bot) 100%); -webkit-background-clip: text; background-clip: text; }
+.big-sub { margin-top: 0.12em; font-family: "Film Sans", "Film CJK", sans-serif; font-size: 22px; font-weight: 400; letter-spacing: 0.04em; color: var(--muted); }
+.big-over { margin-bottom: 0.18em; font-family: "Film Sans", "Film CJK", sans-serif; font-size: 22px; font-weight: 500; letter-spacing: 0.06em; color: var(--brand-l); }
+
+/* sample badge */
+.badge { position: absolute; right: 56px; top: 44px; font-size: 15px; letter-spacing: 0.08em; color: rgba(242,241,238,.62);
+         padding: 6px 12px; border: 1px solid rgba(242,241,238,.22); border-radius: 999px; backdrop-filter: blur(6px); }
+
+/* end card */
+.endcard { position: absolute; inset: 0; display: none; }
+.eground { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 46%, #17181B 0%, #07080B 62%);   /* neutral graphite: no colour cast */ }
+.lock { position: absolute; left: 50%; top: 462px; display: flex; align-items: center; gap: 34px; transform-origin: 50% 50%; }
+.lock img { display: block; }
+.tag { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-size: 26px; font-weight: 400; color: var(--paper); letter-spacing: 0.04em; }
+.url { position: absolute; left: 0; right: 0; top: 644px; text-align: center; font-size: 24px; font-weight: 500; color: var(--brand-l); letter-spacing: 0.06em; }
+.tname { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font-size: 30px; font-weight: 500; color: var(--paper); letter-spacing: 0.06em; opacity: 0; }
+
+/* ---------------------------------------------------------------- day theme (bright, high-key world)
+   Display type becomes a weighty clean sans (Inter, display optical size + Noto Sans SC heavy); ink on the bright plates,
+   the accent word in a darker mint of the same family (legible on white), numbers in a dark-mint gradient. The in-film
+   wordmark and the end card use the same logo SVGs (product.logo.*). */
+.theme-day { --paper: #111214; --muted: #50545C; --faint: #7D818A; --brand-d: #0C9C74; --brand-dd: #087A5B;
+             --big-top: #14B98A; --big-bot: #0A8562; }
+.stage.theme-day, html.theme-day, html.theme-day body { background: #F4F3F0; }
+.theme-day .overlay { color: var(--paper); }
+.theme-day .cap { text-shadow: 0 0 22px rgba(255,255,255,.75), 0 0 2px rgba(255,255,255,.6); }
+.theme-day .cap-main { font-weight: 650; letter-spacing: -0.005em; }
+.theme-day .cap-sub { color: var(--muted); font-weight: 500; }
+.theme-day .big-main { font-family: "Film Sans", "Film CJK", sans-serif; font-weight: 800; font-variation-settings: "opsz" 32; letter-spacing: -0.035em; }
+.theme-day .big-main span { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--paper); padding-bottom: 0.06em; }
+.theme-day .big-main span.cjk { font-family: "Film CJK", sans-serif; font-weight: 900; font-size: 0.9em; letter-spacing: 0.0em; }
+.theme-day .big.statement .big-main span { background: none; color: var(--paper); }
+.theme-day .big.statement .big-main span.em { background: none; color: var(--brand-d); }
+.theme-day .big.statement .big-main.allem span { color: var(--brand-d); font-weight: 700; }
+.theme-day .big.statement .big-main.allem span.cjk { font-weight: 800; }
+.theme-day .big.number .big-main span { background: linear-gradient(180deg, var(--big-top) 0%, var(--big-bot) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.theme-day .big-sub { color: var(--muted); font-weight: 500; letter-spacing: 0.02em; }
+.theme-day .big-over { color: var(--brand-d); font-weight: 700; letter-spacing: 0.08em; }
+.theme-day .big .logo { display: block; height: 1em; width: auto; }
+.theme-day .badge { color: rgba(17,18,20,.62); border-color: rgba(17,18,20,.18); background: rgba(255,255,255,.35); }
+.theme-day .eground { background: radial-gradient(ellipse 72% 64% at 50% 46%, #FDFCFA 0%, #F1F0EC 70%, #E9E8E3 100%); }
+.theme-day .tag { color: var(--paper); font-weight: 600; letter-spacing: 0.02em; }
+.theme-day .url { color: var(--brand-d); font-weight: 650; }
+.theme-day .tname { color: var(--paper); font-weight: 650; letter-spacing: 0.04em; }
+
+/* big type over a dark part of a day frame (black vinyl): white ink, the bright accent, a soft dark lift */
+.theme-day .big.tone-light .big-main span { color: #FFFFFF; text-shadow: 0 2px 28px rgba(0,0,0,.45); }
+.theme-day .big.tone-light .big-main span.em { color: var(--brand); }
+.theme-day .big.tone-light .big-sub, .theme-day .big.tone-light .big-over { color: rgba(255,255,255,.86); text-shadow: 0 1px 14px rgba(0,0,0,.5); }
+
+/* ---------------------------------------------------------------- v3 titles (inputs.titles)
+   One block per shot on a fixed grid, two layers in a fixed ratio (main : sub = 2.5; sub >= 30 px at 1080p).
+   Ink type on the bright world; the only accent is a short mint bar (40 x 4 px) above the main line, left-aligned.
+   Contrast is measured against the frame under the type (tools/stills.mjs --measure + tools/contrast.py). */
+:root { --ink-t: #0E0F12; --sub-t: #2F3238; --accent-t: #05674C; --accent-bar: #0EA47A; }
+.tb { position: absolute; --tb: 80px; line-height: 1; white-space: nowrap; isolation: isolate; }   /* isolate: keeps the scrim above the canvas */
+.tb.ul { left: 128px; top: 132px; }
+.tb.ll { left: 128px; bottom: 128px; }
+.tb.center { left: 0; right: 0; text-align: center; --tb: 104px; }
+.tb-main { font-family: "Film Sans", "Film CJK", sans-serif; font-size: var(--tb); font-weight: 600; font-variation-settings: "opsz" 32;
+           letter-spacing: -0.024em; line-height: 1.08; color: var(--ink-t); }
+.tb-main span, .tb-sub span { display: inline-block; white-space: pre; }
+.tb-main span.cjk { font-family: "Film CJK", sans-serif; font-weight: 600; letter-spacing: 0.01em; }
+.tb-main span.num { font-variant-numeric: tabular-nums; text-align: right; }   /* counting numbers: fixed digit width */
+/* the accent: 40 x 4 px, its bottom ~16 px above the top of the main line's letters (Latin caps / CJK glyphs) */
+.tb-bar { position: absolute; left: 0; top: -4px; width: 40px; height: 4px; background: var(--accent-bar); transform-origin: 0 50%; }
+.tb.cjk-top .tb-bar { top: -9px; }
+.tb.light .tb-bar { background: #3CE6B4; }
+.tb-sub { margin-top: calc(var(--tb) * 0.26); font-family: "Film Sans", "Film CJK", sans-serif; font-size: calc(var(--tb) / 2.5);
+          font-weight: 520; letter-spacing: 0; line-height: 1.3; color: var(--sub-t); }
+.tb-sub span.cjk { font-family: "Film CJK", sans-serif; font-weight: 500; }
+.tb .logo-wrap { display: inline-block; }
+.tb .logo { display: block; height: 1.04em; width: auto; }
+/* white type for a dark background (the black record): no glow, a hairline shadow only */
+.tb.light .tb-main { color: #FFFFFF; text-shadow: 0 1px 2px rgba(0,0,0,.28); }
+.tb.light .tb-sub { color: rgba(255,255,255,.92); text-shadow: 0 1px 2px rgba(0,0,0,.28); }
+/* a faint local light ground, only where the frame alone cannot carry the contrast (never a solid plate) */
+.tb.scrim::before { content: ""; position: absolute; left: -72px; right: -96px; top: -56px; bottom: -48px; z-index: -1; opacity: var(--scrim, 1);
+                    background: radial-gradient(closest-side, rgba(248,247,244,.78), rgba(248,247,244,.5) 55%, rgba(248,247,244,0)); }
+.tb.center.scrim::before { left: 18%; right: 18%; }
+.tb.light.scrim::before { background: radial-gradient(closest-side, rgba(10,10,12,.5), rgba(10,10,12,.3) 55%, rgba(10,10,12,0)); }
+
+/* end card and badge (.v3): larger, ink, no mint small text */
+.v3 .badge { right: 64px; top: 52px; font-size: 30px; font-weight: 560; letter-spacing: 0.02em; color: #2F3238; border-color: rgba(17,18,20,.14); background: rgba(250,250,248,.66); padding: 8px 20px; }
+.v3 .tag { top: 600px; font-size: 38px; font-weight: 650; color: var(--ink-t); letter-spacing: 0; }
+.v3 .url { top: 664px; font-size: 30px; font-weight: 600; color: var(--ink-t); letter-spacing: 0.02em; }
+.v3 .tname { font-size: 34px; font-weight: 650; color: var(--ink-t); letter-spacing: 0.02em; }
+
+/* tools/stills.mjs --measure: hide only the letters; grounds and pills stay so the contrast is measured against them */
+.measuring .tb-main, .measuring .tb-sub, .measuring .lock, .measuring .tag, .measuring .url, .measuring .tname { visibility: hidden; }
+.measuring .badge { color: transparent !important; }

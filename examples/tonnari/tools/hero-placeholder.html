@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>hero placeholder</title>
+<style>html,body{margin:0;background:#07080B}canvas{display:block}</style></head><body>
+<!-- Placeholder for site/media/hero.jpg (2400×1350) until the Blender render of the record city replaces it:
+     a dark lacquer disc seen at a low angle, grooves catching a warm low light, ultramarine label. Pure canvas, no photos. -->
+<canvas id="c" width="2400" height="1350"></canvas>
+<script>
+const c = document.getElementById("c"), x = c.getContext("2d"), W = 2400, H = 1350;
+x.fillStyle = "#07080B"; x.fillRect(0, 0, W, H);
+const sky = x.createRadialGradient(W * 0.5, H * 0.35, 0, W * 0.5, H * 0.35, W * 0.6); sky.addColorStop(0, "rgba(60,230,180,.10)"); sky.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = sky; x.fillRect(0, 0, W, H);
+const cx = W * 0.5, cy = H * 0.74, R = W * 0.66, k = 0.27; // ellipse squash = low camera
+x.save(); x.translate(cx, cy); x.scale(1, k);
+const disc = x.createRadialGradient(0, 0, 0, 0, 0, R); disc.addColorStop(0, "#101118"); disc.addColorStop(1, "#0A0B0F"); x.fillStyle = disc; x.beginPath(); x.arc(0, 0, R, 0, Math.PI * 2); x.fill();
+let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+for (let r = R * 0.16; r < R; r += 3.2) {
+  const a0 = -Math.PI * 0.86, a1 = -Math.PI * 0.44; // warm sheen arc on the far side, toward the light
+  x.strokeStyle = `rgba(255,197,138,${(0.05 + rnd() * 0.09) * (1 - r / R * 0.5)})`; x.lineWidth = 1.4;
+  x.beginPath(); x.arc(0, 0, r, a0 + rnd() * 0.1, a1 - rnd() * 0.1); x.stroke();
+  x.strokeStyle = `rgba(160,170,255,${0.018 + rnd() * 0.03})`; x.beginPath(); x.arc(0, 0, r, 0, Math.PI * 2); x.stroke();
+}
+const lab = x.createRadialGradient(0, 0, 0, 0, 0, R * 0.15); lab.addColorStop(0, "#52EBC0"); lab.addColorStop(1, "#2530E0"); x.fillStyle = lab; x.beginPath(); x.arc(0, 0, R * 0.15, 0, Math.PI * 2); x.fill();
+x.fillStyle = "#07080B"; x.beginPath(); x.arc(0, 0, R * 0.012, 0, Math.PI * 2); x.fill();
+x.restore();
+const fog = x.createLinearGradient(0, H * 0.36, 0, H * 0.58); fog.addColorStop(0, "rgba(7,8,11,1)"); fog.addColorStop(1, "rgba(7,8,11,0)"); x.fillStyle = fog; x.fillRect(0, H * 0.36, W, H * 0.22);
+const glow = x.createRadialGradient(W * 0.6, H * 0.6, 0, W * 0.6, H * 0.6, 340); glow.addColorStop(0, "rgba(255,214,170,.55)"); glow.addColorStop(0.08, "rgba(255,197,138,.18)"); glow.addColorStop(1, "rgba(255,197,138,0)"); x.fillStyle = glow; x.fillRect(0, 0, W, H);
+const vg = x.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, W * 0.7); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.6)"); x.fillStyle = vg; x.fillRect(0, 0, W, H);
+const img = x.getImageData(0, 0, W, H), d = img.data; for (let i = 0; i < d.length; i += 4) { const n = (rnd() - 0.5) * 6; d[i] += n; d[i + 1] += n; d[i + 2] += n; } x.putImageData(img, 0, 0);
+window.__ready = Promise.resolve();
+</script></body></html>

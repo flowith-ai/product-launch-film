@@ -1,0 +1,19 @@
+node_modules/
+.chrome/
+out/
+.DS_Store
+__pycache__/
+# downloaded by npm run plates (GitHub release)
+kit/media/world/S*/
+kit/fonts/NotoSansSC*.ttf
+kit/fonts/NotoSerifSC*.ttf
+examples/tonnari/covers/png/
+examples/tonnari/covers/atlas.png
+examples/tonnari/blender/proxies/
+examples/tonnari/blender/label.png
+examples/tonnari/site/media/screen-*.png
+# built by npm run ui
+kit/media/ui-en/
+kit/media/ui-zh/
+# downloaded by npm run assets (Poly Haven, ambientCG)
+examples/tonnari/blender/assets/

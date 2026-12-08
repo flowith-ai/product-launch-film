@@ -1,0 +1,578 @@
+{
+ "schema": "launch-film-v2",
+ "product": {
+  "name": "Tonnari",
+  "url": "tonnari.example",
+  "site": "../examples/tonnari/site/index.html",
+  "sampleBadge": "Sample product",
+  "brand": 3991220,
+  "logo": {
+   "mark": "../examples/tonnari/brand/mark-on-light.svg",
+   "wordmark": "../examples/tonnari/brand/wordmark-on-light.svg"
+  },
+  "tokens": {
+   "--brand": "#3CE6B4",
+   "--big-top": "#14B98A",
+   "--big-bot": "#0A8562"
+  },
+  "theme": "day"
+ },
+ "style": "world",
+ "screens": {
+  "radio": {
+   "w": 390,
+   "h": 844,
+   "radius": 52
+  },
+  "playing": {
+   "w": 390,
+   "h": 844,
+   "radius": 52
+  },
+  "spatial": {
+   "w": 390,
+   "h": 844,
+   "radius": 52
+  },
+  "room": {
+   "w": 390,
+   "h": 844,
+   "radius": 52
+  },
+  "library": {
+   "w": 390,
+   "h": 844,
+   "radius": 52
+  },
+  "web": {
+   "w": 1440,
+   "h": 900,
+   "radius": 18
+  }
+ },
+ "ui": {
+  "page": "../examples/tonnari/ui/panel.html",
+  "scale": 2,
+  "fps": 30,
+  "content": "content.en.json"
+ },
+ "post": {
+  "bloom": {
+   "strength": 0.0,
+   "radius": 0.5,
+   "threshold": 0.99
+  },
+  "grain": {
+   "amount": 0.02,
+   "vignette": 0.1
+  }
+ },
+ "timing": {
+  "dissolve": 25.6,
+  "logo": 25.9,
+  "url": 26.55,
+  "tnameIn": 28.8,
+  "end": 30.8
+ },
+ "shots": [
+  {
+   "id": "S01",
+   "plate": "media/world/S01",
+   "cam": "media/world/S01.json",
+   "count": 63,
+   "from": 4,
+   "in": 0.0,
+   "out": 2.0,
+   "look": "day",
+   "enter": {
+    "type": "cut"
+   },
+   "grade": [
+    0.03,
+    0.72
+   ]
+  },
+  {
+   "id": "S02",
+   "plate": "media/world/S02",
+   "cam": "media/world/S02.json",
+   "count": 63,
+   "from": 4,
+   "in": 2.0,
+   "out": 4.0,
+   "look": "day",
+   "enter": {
+    "type": "cut"
+   },
+   "panels": [
+    {
+     "id": "play",
+     "screen": "playing",
+     "t0": 0,
+     "seq": "media/ui-en/S02-play",
+     "uiT0": 1.0,
+     "speed": 1
+    }
+   ],
+   "grade": [
+    0.0,
+    0.72
+   ]
+  },
+  {
+   "id": "S03",
+   "plate": "media/world/S03",
+   "cam": "media/world/S03.json",
+   "count": 69,
+   "from": 4,
+   "in": 4.0,
+   "out": 5.5,
+   "look": "day",
+   "enter": {
+    "type": "blur",
+    "dur": 0.32
+   },
+   "panels": [
+    {
+     "id": "radio",
+     "screen": "radio",
+     "t0": 0,
+     "seq": "media/ui-en/S03-radio",
+     "uiT0": 0.15,
+     "speed": 1
+    }
+   ],
+   "grade": [
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "S04",
+   "plate": "media/world/S04",
+   "cam": "media/world/S04.json",
+   "count": 75,
+   "from": 4,
+   "in": 5.5,
+   "out": 7.5,
+   "look": "day",
+   "enter": {
+    "type": "cut"
+   },
+   "grade": [
+    0.01,
+    0.72
+   ]
+  },
+  {
+   "id": "S05",
+   "plate": "media/world/S05",
+   "cam": "media/world/S05.json",
+   "count": 63,
+   "from": 4,
+   "in": 7.5,
+   "out": 9.0,
+   "look": "day",
+   "enter": {
+    "type": "push",
+    "dur": 0.34
+   },
+   "grade": [
+    0.04,
+    0.72
+   ]
+  },
+  {
+   "id": "S06",
+   "plate": "media/world/S06",
+   "cam": "media/world/S06.json",
+   "count": 69,
+   "from": 4,
+   "in": 9.0,
+   "out": 10.5,
+   "look": "day",
+   "enter": {
+    "type": "blur",
+    "dur": 0.3
+   },
+   "panels": [
+    {
+     "id": "radio",
+     "screen": "radio",
+     "t0": 0,
+     "seq": "media/ui-en/S06-radio",
+     "uiT0": 2.15,
+     "speed": 1
+    }
+   ],
+   "grade": [
+    0.0,
+    0.96
+   ]
+  },
+  {
+   "id": "S07",
+   "plate": "media/world/S07",
+   "cam": "media/world/S07.json",
+   "count": 69,
+   "from": 4,
+   "in": 10.5,
+   "out": 12.0,
+   "look": "day",
+   "enter": {
+    "type": "flash",
+    "dur": 0.16
+   },
+   "grade": [
+    0.04,
+    0.72
+   ]
+  },
+  {
+   "id": "S08",
+   "plate": "media/world/S08",
+   "cam": "media/world/S08.json",
+   "count": 69,
+   "from": 4,
+   "in": 12.0,
+   "out": 14.0,
+   "look": "day",
+   "enter": {
+    "type": "cut"
+   },
+   "grade": [
+    0.0,
+    0.72
+   ]
+  },
+  {
+   "id": "S09",
+   "plate": "media/world/S09",
+   "cam": "media/world/S09.json",
+   "count": 69,
+   "from": 4,
+   "in": 14.0,
+   "out": 15.5,
+   "look": "day",
+   "enter": {
+    "type": "blur",
+    "dur": 0.3
+   },
+   "panels": [
+    {
+     "id": "spatial",
+     "screen": "spatial",
+     "t0": 0,
+     "seq": "media/ui-en/S09-spatial",
+     "uiT0": 1.15,
+     "speed": 1
+    }
+   ],
+   "grade": [
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "S10",
+   "plate": "media/world/S10",
+   "cam": "media/world/S10.json",
+   "count": 69,
+   "from": 4,
+   "in": 15.5,
+   "out": 17.0,
+   "look": "day",
+   "enter": {
+    "type": "cut"
+   },
+   "grade": [
+    0.0,
+    0.74
+   ]
+  },
+  {
+   "id": "S11",
+   "plate": "media/world/S11",
+   "cam": "media/world/S11.json",
+   "count": 69,
+   "from": 4,
+   "in": 17.0,
+   "out": 18.5,
+   "look": "day",
+   "enter": {
+    "type": "blur",
+    "dur": 0.3
+   },
+   "panels": [
+    {
+     "id": "room",
+     "screen": "room",
+     "t0": 0,
+     "seq": "media/ui-en/S11-room",
+     "uiT0": 0.35,
+     "speed": 1
+    }
+   ],
+   "grade": [
+    0.0,
+    0.96
+   ]
+  },
+  {
+   "id": "S12",
+   "plate": "media/world/S12",
+   "cam": "media/world/S12.json",
+   "count": 63,
+   "from": 4,
+   "in": 18.5,
+   "out": 20.0,
+   "look": "day",
+   "enter": {
+    "type": "cut"
+   },
+   "grade": [
+    0.0,
+    0.96
+   ]
+  },
+  {
+   "id": "S13",
+   "plate": "media/world/S13",
+   "cam": "media/world/S13.json",
+   "count": 123,
+   "from": 4,
+   "in": 20.0,
+   "out": 24.0,
+   "look": "day",
+   "enter": {
+    "type": "push",
+    "dur": 0.34
+   },
+   "panels": [
+    {
+     "id": "c_play",
+     "screen": "playing",
+     "t0": 0,
+     "seq": "media/ui-en/C-playing",
+     "uiT0": 6,
+     "speed": 1,
+     "static": true
+    },
+    {
+     "id": "c_radio",
+     "screen": "radio",
+     "t0": 0,
+     "seq": "media/ui-en/C-radio",
+     "uiT0": 6,
+     "speed": 1,
+     "static": true
+    },
+    {
+     "id": "c_room",
+     "screen": "room",
+     "t0": 0,
+     "seq": "media/ui-en/C-room",
+     "uiT0": 6,
+     "speed": 1,
+     "static": true
+    },
+    {
+     "id": "c_spatial",
+     "screen": "spatial",
+     "t0": 0,
+     "seq": "media/ui-en/C-spatial",
+     "uiT0": 6,
+     "speed": 1,
+     "static": true
+    },
+    {
+     "id": "c_web",
+     "screen": "web",
+     "t0": 0,
+     "seq": "media/ui-en/C-web",
+     "uiT0": 6,
+     "speed": 1,
+     "static": true
+    }
+   ],
+   "grade": [
+    0.04,
+    0.72
+   ]
+  },
+  {
+   "id": "S14",
+   "plate": "media/world/S14",
+   "cam": "media/world/S14.json",
+   "count": 75,
+   "from": 4,
+   "in": 24.0,
+   "out": 26.0,
+   "look": "day",
+   "enter": {
+    "type": "blur",
+    "dur": 0.3
+   },
+   "grade": [
+    0.0,
+    0.72
+   ]
+  }
+ ],
+ "endcard": {
+  "tagline": "Hear the moment.",
+  "templateName": "Product Launch Film · Flowith Community Template",
+  "markSize": 132,
+  "wordSize": 86,
+  "dissolve": 0.6
+ },
+ "events": {},
+ "cuts": {
+  "teaser": [
+   [
+    2.0,
+    4.0
+   ],
+   [
+    12.0,
+    14.0
+   ],
+   [
+    16.0,
+    18.0
+   ],
+   [
+    20.0,
+    24.0
+   ],
+   [
+    26.0,
+    30.8
+   ]
+  ],
+  "bumper": [
+   [
+    0.0,
+    1.0
+   ],
+   [
+    23.0,
+    24.0
+   ],
+   [
+    26.0,
+    28.0
+   ],
+   [
+    28.8,
+    30.8
+   ]
+  ]
+ },
+ "titles": [
+  {
+   "id": "S02",
+   "in": 2.05,
+   "out": 3.9,
+   "pos": "center",
+   "y": 118,
+   "logo": "wordmark",
+   "sub": "One library, every moment."
+  },
+  {
+   "id": "S03",
+   "in": 4.1,
+   "out": 5.45,
+   "pos": "ul",
+   "scrim": 0.45,
+   "main": "Name the moment.",
+   "sub": "Moment Radio builds your whole night."
+  },
+  {
+   "id": "S05",
+   "in": 7.55,
+   "out": 8.95,
+   "pos": "ul",
+   "count": {
+    "from": 10,
+    "to": 120,
+    "decimals": 0,
+    "suffix": " million songs",
+    "dur": 0.9
+   },
+   "sub": "Every song, ready for your moment."
+  },
+  {
+   "id": "S06",
+   "in": 9.1,
+   "out": 10.45,
+   "pos": "ul",
+   "main": "48 songs. 3 hr 12 min.",
+   "sub": "Rainy night, driving home · Ready"
+  },
+  {
+   "id": "S07",
+   "in": 10.6,
+   "out": 11.95,
+   "pos": "ul",
+   "main": "Lossless 24-bit / 192 kHz"
+  },
+  {
+   "id": "S08",
+   "in": 12.1,
+   "out": 13.95,
+   "pos": "ll",
+   "main": "Sound all around.",
+   "sub": "Spatial Audio. Every part in place."
+  },
+  {
+   "id": "S09",
+   "in": 14.1,
+   "out": 15.45,
+   "pos": "ul",
+   "main": "Turn your head.",
+   "sub": "The sound stays put."
+  },
+  {
+   "id": "S10",
+   "in": 15.6,
+   "out": 16.95,
+   "pos": "ul",
+   "main": "In sync.",
+   "sub": "Listen Together, city to city."
+  },
+  {
+   "id": "S11",
+   "in": 17.1,
+   "out": 18.45,
+   "pos": "ul",
+   "main": "Four cities. One song.",
+   "sub": "Lyrics, word by word."
+  },
+  {
+   "id": "S12",
+   "in": 18.6,
+   "out": 19.95,
+   "pos": "ul",
+   "count": {
+    "from": 400,
+    "to": 50,
+    "decimals": 0,
+    "prefix": "< ",
+    "suffix": " ms",
+    "dur": 0.8
+   },
+   "sub": "Sync gap · Shanghai, Chengdu, Taipei, Berlin"
+  },
+  {
+   "id": "S13",
+   "in": 20.2,
+   "out": 21.55,
+   "pos": "ll",
+   "tone": "light",
+   "scrim": true,
+   "main": "Turning for you."
+  }
+ ],
+ "lang": "en"
+}
